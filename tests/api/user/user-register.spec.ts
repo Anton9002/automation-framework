@@ -1,11 +1,11 @@
 import {test, expect} from "@playwright/test";
 import {userEndpoints} from "../../../src/api/user/user.endpoints";
-import {created} from "../../../src/api/user/user-register.data";
+import {created, unprocessableContent} from "../../../src/api/user/user-register.data";
 import {StatusCodes} from "http-status-codes";
 
 for(const item of created){
 
-    test(item.title, async ({request}) => {
+    test(`Code 201: ${item.title}`, async ({request}) => {
 
         const response = await request.post(userEndpoints.register, {
 
@@ -20,4 +20,25 @@ for(const item of created){
 
     })
 
-}
+};
+
+for(const item of unprocessableContent){
+
+    test(`Code 422: ${item.title}`, async ({request}) => {
+
+        const response = await request.post(userEndpoints.register, {
+
+            data: item.payload
+
+        })
+
+        const responseJson = await response.json();
+
+        console.log(responseJson);
+
+        expect(response.status()).toBe(StatusCodes.UNPROCESSABLE_ENTITY)
+        expect(responseJson).toMatchObject(item.expected)
+
+    })
+
+};
