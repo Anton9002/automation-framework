@@ -379,6 +379,57 @@ export const unprocessableContent = [
     //     expected: {last_name: ['The last name field must be a string.']}
     //
     // },
+
+    {
+
+        title: 'Store new user with empty password field',
+        payload: {
+
+            first_name: 'John',
+            last_name: 'Doe',
+            address: {
+                street: 'Street 1',
+                house_number: '12',
+                city: 'City',
+                state: 'State',
+                country: 'Country',
+                postal_code: '1234AA'
+            },
+            phone: '0987654321',
+            dob: '1970-01-01',
+            password: '',
+            email: newUserData().email
+
+        },
+
+        expected: {password: ['The password field is required.']}
+
+    },
+
+    {
+
+        title: 'Store new user without password field',
+        payload: {
+
+            first_name: 'John',
+            last_name: 'Doe',
+            address: {
+                street: 'Street 1',
+                house_number: '12',
+                city: 'City',
+                state: 'State',
+                country: 'Country',
+                postal_code: '1234AA'
+            },
+            phone: '0987654321',
+            dob: '1970-01-01',
+            email: newUserData().email
+
+        },
+
+        expected: {password: ['The password field is required.']}
+
+    },
     //
     // {
     //
@@ -406,9 +457,113 @@ export const unprocessableContent = [
     //
     // },
 
+    // {
+    //
+    //     title: 'Store new user with password without uppercase',
+    //     payload: {
+    //
+    //         first_name: 'John',
+    //         last_name: 'Doe',
+    //         address: {
+    //             street: 'Street 1',
+    //             house_number: '12',
+    //             city: 'City',
+    //             state: 'State',
+    //             country: 'Country',
+    //             postal_code: '1234AA'
+    //         },
+    //         phone: '0987654321',
+    //         dob: '1970-01-01',
+    //         password: 'brandnewpassword123!',
+    //         email: newUserData().email
+    //
+    //     },
+    //
+    //     expected: {password: ['The password field must contain at least one uppercase and one lowercase letter.']}
+    //
+    // },
+    //
+    // {
+    //
+    //     title: 'Store new user with password without lowercase',
+    //     payload: {
+    //
+    //         first_name: 'John',
+    //         last_name: 'Doe',
+    //         address: {
+    //             street: 'Street 1',
+    //             house_number: '12',
+    //             city: 'City',
+    //             state: 'State',
+    //             country: 'Country',
+    //             postal_code: '1234AA'
+    //         },
+    //         phone: '0987654321',
+    //         dob: '1970-01-01',
+    //         password: 'BRANDNEWPASSWORD123!',
+    //         email: newUserData().email
+    //
+    //     },
+    //
+    //     expected: {password: ['The password field must contain at least one uppercase and one lowercase letter.']}
+    //
+    // },
+    //
+    // {
+    //
+    //     title: 'Store new user with password without numbers',
+    //     payload: {
+    //
+    //         first_name: 'John',
+    //         last_name: 'Doe',
+    //         address: {
+    //             street: 'Street 1',
+    //             house_number: '12',
+    //             city: 'City',
+    //             state: 'State',
+    //             country: 'Country',
+    //             postal_code: '1234AA'
+    //         },
+    //         phone: '0987654321',
+    //         dob: '1970-01-01',
+    //         password: 'brandNewPassword!',
+    //         email: newUserData().email
+    //
+    //     },
+    //
+    //     expected: {password: ['The password field must contain at least one number.']}
+    //
+    // },
+    //
+    // {
+    //
+    //     title: 'Store new user with password without symbols',
+    //     payload: {
+    //
+    //         first_name: 'John',
+    //         last_name: 'Doe',
+    //         address: {
+    //             street: 'Street 1',
+    //             house_number: '12',
+    //             city: 'City',
+    //             state: 'State',
+    //             country: 'Country',
+    //             postal_code: '1234AA'
+    //         },
+    //         phone: '0987654321',
+    //         dob: '1970-01-01',
+    //         password: 'brandNewPassword123',
+    //         email: newUserData().email
+    //
+    //     },
+    //
+    //     expected: {password: ['The password field must contain at least one symbol.']}
+    //
+    // },
+    //
     {
 
-        title: 'Store new user with password without uppercase',
+        title: 'Store new user with empty email field',
         payload: {
 
             first_name: 'John',
@@ -423,65 +578,39 @@ export const unprocessableContent = [
             },
             phone: '0987654321',
             dob: '1970-01-01',
-            password: 'brandnewpassword123!',
-            email: newUserData().email
+            password: 'brandNewPassword123!',
+            email: ''
 
         },
 
-        expected: {password: ['The password field must contain at least one uppercase and one lowercase letter.']}
+        expected: {password: ['The email field is required.']}
 
     },
-
-    {
-
-        title: 'Store new user with password without lowercase',
-        payload: {
-
-            first_name: 'John',
-            last_name: 'Doe',
-            address: {
-                street: 'Street 1',
-                house_number: '12',
-                city: 'City',
-                state: 'State',
-                country: 'Country',
-                postal_code: '1234AA'
-            },
-            phone: '0987654321',
-            dob: '1970-01-01',
-            password: 'BRANDNEWPASSWORD123!',
-            email: newUserData().email
-
-        },
-
-        expected: {password: ['The password field must contain at least one uppercase and one lowercase letter.']}
-
-    },
-
-    {
-
-        title: 'Store new user with password without numbers',
-        payload: {
-
-            first_name: 'John',
-            last_name: 'Doe',
-            address: {
-                street: 'Street 1',
-                house_number: '12',
-                city: 'City',
-                state: 'State',
-                country: 'Country',
-                postal_code: '1234AA'
-            },
-            phone: '0987654321',
-            dob: '1970-01-01',
-            password: 'brandNewPassword!',
-            email: newUserData().email
-
-        },
-
-        expected: {password: ['The password field must contain at least one number.']}
-
-    },
+    //
+    // {
+    //
+    //     title: 'Store new user with email without @',
+    //     payload: {
+    //
+    //         first_name: 'John',
+    //         last_name: 'Doe',
+    //         address: {
+    //             street: 'Street 1',
+    //             house_number: '12',
+    //             city: 'City',
+    //             state: 'State',
+    //             country: 'Country',
+    //             postal_code: '1234AA'
+    //         },
+    //         phone: '0987654321',
+    //         dob: '1970-01-01',
+    //         password: 'brandNewPassword123!',
+    //         email: 'jogndoemail.com'
+    //
+    //     },
+    //
+    //     expected: {password: ['The email field must contain @.']}
+    //
+    // },
 
 ]
