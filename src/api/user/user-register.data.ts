@@ -583,7 +583,7 @@ export const unprocessableContent = [
 
         },
 
-        expected: {password: ['The email field is required.']}
+        expected: {email: ['The email field is required.']}
 
     },
     //
@@ -609,7 +609,7 @@ export const unprocessableContent = [
     //
     //     },
     //
-    //     expected: {password: ['The email field must contain @.']}
+    //     expected: {email: ['The email field must contain @.']}
     //
     // },
 
