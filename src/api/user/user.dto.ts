@@ -1,0 +1,18 @@
+export const newUserPayload = {
+
+    first_name: 'John',
+    last_name: 'Doe',
+    address: {
+        street: 'Street 1',
+        house_number: '12',
+        city: 'City',
+        state: 'State',
+        country: 'Country',
+        postal_code: '1234AA'
+    },
+    phone: '0987654321',
+    dob: '1970-01-01',
+    password: 'brandNewPassword123!',
+    email: ''
+
+}

@@ -20,7 +20,7 @@ for(const item of created){
 
     })
 
-};
+}
 
 for(const item of unprocessableContent){
 
@@ -34,11 +34,9 @@ for(const item of unprocessableContent){
 
         const responseJson = await response.json();
 
-        console.log(responseJson);
-
         expect(response.status()).toBe(StatusCodes.UNPROCESSABLE_ENTITY)
         expect(responseJson).toMatchObject(item.expected)
 
     })
 
-};
+}
