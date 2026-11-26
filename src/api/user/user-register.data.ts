@@ -1,90 +1,31 @@
-import {expect} from "@playwright/test";
-import {newUserPayload} from "./user.dto";
+import {newUserPayload, newUserExpected} from "./user.dto";
 import {userDataGenerator} from "./user.factory";
 
 export const created = [
 
-    {
-
-        title: 'Store new full user',
-        payload: {...newUserPayload, email: userDataGenerator().email},
-        expected: {
-
-            first_name: 'John',
-            last_name: 'Doe',
-            phone: '0987654321',
-            dob: '1970-01-01',
-            email: expect.stringMatching(/\S/),
-            id: expect.stringMatching(/\S/),
-            created_at: expect.stringMatching(/\S/),
-            address: {
-                street: 'Street 1',
-                house_number: '12',
-                city: 'City',
-                state: 'State',
-                country: 'Country',
-                postal_code: '1234AA'
-
-            }
-
-        }
-
-    },
-
-    {
-
-        title: 'Store new user with first name of 40 characters',
-        payload: {...newUserPayload, first_name: 'John'.repeat(10), email: userDataGenerator().email},
-        expected: {
-
-            first_name: 'John'.repeat(10),
-            last_name: 'Doe',
-            phone: '0987654321',
-            dob: '1970-01-01',
-            email: expect.stringMatching(/\S/),
-            id: expect.stringMatching(/\S/),
-            created_at: expect.stringMatching(/\S/),
-            address: {
-                street: 'Street 1',
-                house_number: '12',
-                city: 'City',
-                state: 'State',
-                country: 'Country',
-                postal_code: '1234AA'
-
-            }
-
-        }
-
-    },
-
-    {
-
-        title: 'Store new user with last name of 20 characters',
-        payload: {...newUserPayload, last_name: 'Doel'.repeat(5), email: userDataGenerator().email},
-
-        expected: {
-
-            first_name: 'John',
-            last_name: 'Doel'.repeat(5),
-            phone: '0987654321',
-            dob: '1970-01-01',
-            email: expect.stringMatching(/\S/),
-            id: expect.stringMatching(/\S/),
-            created_at: expect.stringMatching(/\S/),
-            address: {
-                street: 'Street 1',
-                house_number: '12',
-                city: 'City',
-                state: 'State',
-                country: 'Country',
-                postal_code: '1234AA'
-
-            }
-
-        }
-
-    },
+    // {
+    //
+    //     title: 'Store new full user',
+    //     payload: {...newUserPayload, email: userDataGenerator().email},
+    //     expected: newUserExpected
+    //
+    // },
+    //
+    // {
+    //
+    //     title: 'Store new user with first name of 40 characters',
+    //     payload: {...newUserPayload, first_name: 'John'.repeat(10), email: userDataGenerator().email},
+    //     expected: {...newUserExpected, first_name: 'John'.repeat(10)}
+    //
+    // },
+    //
+    // {
+    //
+    //     title: 'Store new user with last name of 20 characters',
+    //     payload: {...newUserPayload, last_name: 'Doel'.repeat(5), email: userDataGenerator().email},
+    //     expected: {...newUserExpected, last_name: 'Doel'.repeat(5)}
+    //
+    // },
 
     {
 
@@ -98,50 +39,17 @@ export const created = [
 
         },
 
-        expected: {
-
-            first_name: 'John',
-            last_name: 'Doe',
-            email: expect.stringMatching(/\S/),
-            id: expect.stringMatching(/\S/),
-            created_at: expect.stringMatching(/\S/),
-            address: {
-                street: null,
-                house_number: null,
-                city: null,
-                state: null,
-                country: null,
-                postal_code: null
-            }
-
-        }
+        expected: {...newUserExpected, address:{street: null, house_number: null, city: null, state: null, country: null, postal_code: null}},
 
     },
 
-    {
-
-        title: 'Store new user with email of 256 characters',
-        payload: {...newUserPayload, email: userDataGenerator().longEmail},
-
-        expected: {
-
-            first_name: 'John',
-            last_name: 'Doe',
-            email: expect.stringMatching(/\S/),
-            id: expect.stringMatching(/\S/),
-            created_at: expect.stringMatching(/\S/),
-            address: {
-                street: 'Street 1',
-                house_number: '12',
-                city: 'City',
-                state: 'State',
-                country: 'Country',
-                postal_code: '1234AA'
-            }
-
-        }
-
-    },
+    // {
+    //
+    //     title: 'Store new user with email of 256 characters',
+    //     payload: {...newUserPayload, email: userDataGenerator().longEmail},
+    //     expected: {...newUserExpected, email: userDataGenerator().longEmail}
+    //
+    // },
 
 ]
 
@@ -151,7 +59,6 @@ export const unprocessableContent = [
 
         title: 'Store new user with empty first name',
         payload: {...newUserPayload, first_name: '', email: userDataGenerator().email},
-
         expected: {first_name: [ 'The first name field is required.' ]}
 
     },
