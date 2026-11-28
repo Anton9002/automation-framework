@@ -35,6 +35,8 @@ for(const item of unprocessableContent){
 
         })
 
+        console.log(item.payload)
+
         const responseJson = await response.json();
 
         expect(response.status()).toBe(StatusCodes.UNPROCESSABLE_ENTITY)
