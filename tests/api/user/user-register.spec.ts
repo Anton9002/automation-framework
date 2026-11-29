@@ -15,9 +15,6 @@ for(const item of created){
 
         const responseJson = await response.json();
 
-        console.log(responseJson)
-        console.log(item.expected)
-
         expect(response.status()).toBe(StatusCodes.CREATED)
         expect(responseJson).toMatchObject(item.expected)
 
@@ -34,8 +31,6 @@ for(const item of unprocessableContent){
             data: item.payload
 
         })
-
-        console.log(item.payload)
 
         const responseJson = await response.json();
 

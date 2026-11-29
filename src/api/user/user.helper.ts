@@ -1,10 +1,13 @@
-import {newUserPayload} from "./user.dto";
+export function removeFields(userDataObject: Object, fields: Array<string>) {
 
-export function removeField(field: string) {
+    const modifiedUserDataObject = {...userDataObject}
 
-    const modifiedNewUserPayload = {...newUserPayload}
-    delete modifiedNewUserPayload[field as keyof typeof modifiedNewUserPayload]
+    for(let i of fields) {
 
-    return modifiedNewUserPayload
+        delete modifiedUserDataObject[i as keyof typeof modifiedUserDataObject]
+
+    }
+
+    return modifiedUserDataObject
 
 }
