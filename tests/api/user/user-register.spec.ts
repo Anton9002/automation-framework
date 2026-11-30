@@ -7,6 +7,8 @@ for(const item of created){
 
     test(`Code 201: ${item.title}`, async ({request}) => {
 
+        test.fixme(item.state === 'fixme')
+
         const response = await request.post(userEndpoints.register, {
 
             data: item.payload
@@ -25,6 +27,8 @@ for(const item of created){
 for(const item of unprocessableContent){
 
     test(`Code 422: ${item.title}`, async ({request}) => {
+
+        test.fixme(item.state === 'fixme')
 
         const response = await request.post(userEndpoints.register, {
 
