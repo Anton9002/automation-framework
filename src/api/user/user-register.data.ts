@@ -240,6 +240,19 @@ export const unprocessableContent = [
         expected: {email: ['The email field must not be greater than 256 characters.']},
         state: 'fixme'
 
-    },
+    }
+
+]
+
+export const conflict = [
+
+    {
+
+        title: 'Store new user with existing email',
+        payload: {...newUserPayload, email: 'admin@practicesoftwaretesting.com', password: 'brandNewPassword123!'},
+        expected: {email: ['A customer with this email address already exists.']},
+        state: 'active'
+
+    }
 
 ]
