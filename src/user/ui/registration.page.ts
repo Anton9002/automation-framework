@@ -10,6 +10,8 @@ export class RegistrationPage {
     readonly postCodeField: Locator;
     readonly houseNumberField: Locator;
     readonly streetNameField: Locator;
+    readonly cityNameField: Locator;
+    readonly stateNameField: Locator;
     readonly phoneNumberField: Locator;
     readonly emailField: Locator;
     readonly passwordField: Locator;
@@ -23,10 +25,12 @@ export class RegistrationPage {
         this.countryDropDown = registrationPage.getByTestId('country');
         this.postCodeField = registrationPage.getByTestId('postal_code');
         this.houseNumberField = registrationPage.getByTestId('house_number');
-        this.streetNameField = streetNameField;
-        this.phoneNumberField = phoneNumberField;
-        this.emailField = emailField;
-        this.passwordField = passwordField;
-        this.registerButton = registerButton;
+        this.streetNameField = registrationPage.getByTestId('street');
+        this.cityNameField = registrationPage.getByTestId('city');
+        this.stateNameField = registrationPage.getByTestId('state');
+        this.phoneNumberField = registrationPage.getByTestId('phone');
+        this.emailField = registrationPage.getByTestId('email');
+        this.passwordField = registrationPage.getByTestId('password');
+        this.registerButton = registrationPage.getByTestId('register-submit');
     }
 }

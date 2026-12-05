@@ -11,13 +11,13 @@ export class HomePage {
 
     }
 
-    async openHomePage() {
+    async openHomePage(): Promise<void> {
 
         await this.homePage.goto(`${process.env.UI_URL}`)
 
     }
 
-    async clickSignInLink() {
+    async clickSignInLink(): Promise<void> {
 
         await this.signInLink.click();
 

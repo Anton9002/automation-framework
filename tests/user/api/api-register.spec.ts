@@ -1,6 +1,6 @@
 import {test, expect} from "@playwright/test";
-import {userEndpoints} from "../../../src/api/user/user.endpoints";
-import {created, unprocessableContent, conflict} from "../../../src/api/user/user-register.data";
+import {userEndpoints} from "../../../src/user/api/user.endpoints";
+import {created, unprocessableContent, conflict} from "../../../src/user/api/user-register.data";
 import {StatusCodes} from "http-status-codes";
 
 for(const item of created){

@@ -1,5 +1,5 @@
-import {newUserPayload, newUserExpected} from "./user.dto";
-import {userDataGenerator} from "./user.factory";
+import {newUserPayload, newUserExpected} from "../user.dto";
+import {userDataGenerator} from "../user.factory";
 import {removeFields} from "./user.helper"
 
 export const created = [
