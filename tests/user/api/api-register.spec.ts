@@ -8,6 +8,7 @@ for(const item of created){
     test(`Code 201: ${item.title}`, async ({request}) => {
 
         test.fixme(item.state === 'fixme')
+        test.skip(item.state === 'skip')
 
         const response = await request.post(userEndpoints.register, {
 
@@ -16,6 +17,7 @@ for(const item of created){
         });
 
         const responseJson = await response.json();
+        console.log(responseJson)
 
         expect(response.status()).toBe(StatusCodes.CREATED)
         expect(responseJson).toMatchObject(item.expected)

@@ -7,9 +7,9 @@ export const newUserPayload = {
     address: {
         street: 'Street 1',
         house_number: '12',
-        city: 'City',
+        city: 'Tallinn',
         state: 'State',
-        country: 'Country',
+        country: 'Estonia',
         postal_code: '1234AA'
     },
     phone: '0987654321',
@@ -31,9 +31,9 @@ export const newUserExpected = {
     address: {
         street: 'Street 1',
         house_number: '12',
-        city: 'City',
+        city: 'Tallinn',
         state: 'State',
-        country: 'Country',
+        country: 'Estonia',
         postal_code: '1234AA'
 
     }

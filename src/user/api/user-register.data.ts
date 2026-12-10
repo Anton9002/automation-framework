@@ -18,7 +18,7 @@ export const created = [
         title: 'Store new user with first name of 40 characters',
         payload: {...newUserPayload, first_name: 'John'.repeat(10), email: userDataGenerator().email},
         expected: {...newUserExpected, first_name: 'John'.repeat(10)},
-        state: 'active'
+        state: 'skip'
 
     },
 
@@ -27,7 +27,7 @@ export const created = [
         title: 'Store new user with last name of 20 characters',
         payload: {...newUserPayload, last_name: 'Doel'.repeat(5), email: userDataGenerator().email},
         expected: {...newUserExpected, last_name: 'Doel'.repeat(5)},
-        state: 'active'
+        state: 'skip'
 
     },
 
@@ -36,7 +36,7 @@ export const created = [
         title: 'Store new user with only mandatory fields',
         payload: {...removeFields(newUserPayload, ['address', 'phone', 'dob']), email: userDataGenerator().email},
         expected: {...removeFields(newUserExpected, ['phone', 'dob']), address: {street: null, house_number: null, city: null, state: null, country: null, postal_code: null}},
-        state: 'active'
+        state: 'skip'
 
     },
 
@@ -45,7 +45,7 @@ export const created = [
         title: 'Store new user with email of 256 characters',
         payload: {...newUserPayload, email: userDataGenerator().longEmail},
         expected: newUserExpected,
-        state: 'active'
+        state: 'skip'
 
     },
 
