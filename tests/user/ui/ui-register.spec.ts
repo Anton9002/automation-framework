@@ -27,24 +27,22 @@ test('Store new full user', async ({page, request}) => {
 
     await test.step('Fill the customer registration form', async () => {
 
-        await registrationPage.fillFirstName(newUserPayload.first_name);
-        await registrationPage.fillLastName(newUserPayload.last_name);
-        await registrationPage.fillDob(newUserPayload.dob);
-        await registrationPage.selectCountry(newUserPayload.address.country);
-        await registrationPage.fillPostalCode(newUserPayload.address.postal_code);
-        await registrationPage.fillHouseNumber(newUserPayload.address.house_number);
+      await registrationPage.fillFirstName(newUserPayload.first_name);
+      await registrationPage.fillLastName(newUserPayload.last_name);
+      await registrationPage.fillDob(newUserPayload.dob);
+      await registrationPage.selectCountry(newUserPayload.address.country);
+      await registrationPage.fillPostalCode(newUserPayload.address.postal_code);
+      await registrationPage.fillHouseNumber(newUserPayload.address.house_number);
+      await registrationPage.fillStreetName(newUserPayload.address.street);
+      await registrationPage.fillCityName(newUserPayload.address.city);
+      await registrationPage.fillStateName(newUserPayload.address.state);
+      await registrationPage.fillPhoneNumber(newUserPayload.phone);
 
-        // await registrationPage.fillStreetName(newUserPayload.address.street);
-        // await registrationPage.fillCityName(newUserPayload.address.city);
-        // await registrationPage.fillStateName(newUserPayload.address.state);
+      const userEmail = userDataGenerator().email;
 
-        await registrationPage.fillPhoneNumber(newUserPayload.phone);
-
-        const userEmail = userDataGenerator().email;
-
-        await registrationPage.fillEmail(userEmail);
-        await registrationPage.fillPassword(newUserPayload.password);
-        await registrationPage.clickRegisterButton();
+      await registrationPage.fillEmail(userEmail);
+      await registrationPage.fillPassword(newUserPayload.password);
+      await registrationPage.clickRegisterButton();
 
         const responseLogin = await request.post(userEndpoints.login, {
 
@@ -60,7 +58,7 @@ test('Store new full user', async ({page, request}) => {
         expect(responseLogin.ok).toBeTruthy();
 
         let responseJson = await responseLogin.json();
-        const accessToken = responseJson.access_token;
+      const accessToken = responseJson.access_token;
 
         const responseSearch = await request.get(userEndpoints.search, {
 
@@ -72,7 +70,7 @@ test('Store new full user', async ({page, request}) => {
 
             params: {
 
-                "q": userEmail,
+              "q": userEmail
 
             }
 
@@ -80,10 +78,16 @@ test('Store new full user', async ({page, request}) => {
 
         expect(responseSearch.ok).toBeTruthy();
 
-        responseJson = await responseSearch.json();
+      responseJson = await responseSearch.json();
 
-        expect(responseJson.data).toMatchObject({email: userEmail})
+      expect(responseJson.data[0]).toMatchObject({ email: userEmail })
 
     })
+
+})
+
+test('Empty form and mandatory fields', async ({ page }) => {
+
+
 
 })

@@ -1,10 +1,10 @@
-import * as dotenv from 'dotenv'
-dotenv.config({quiet: true})
+import { urls } from "../../urls"
 
 export const userEndpoints = {
 
-    register: `${process.env.API_URL}/users/register`,
-    login: `${process.env.API_URL}/users/login`,
-    search: `${process.env.API_URL}/users/search`,
+  register: `${urls.api_url}/users/register`,
+  login: `${urls.api_url}/users/login`,
+  search: `${urls.api_url}/users/search`,
+  users: `${urls.api_url}/users`
 
 } as const

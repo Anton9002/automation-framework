@@ -1,4 +1,5 @@
-import {Page, Locator} from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
+import { urls } from "../../urls";
 
 export class LoginPage {
 
@@ -8,7 +9,7 @@ export class LoginPage {
 
     constructor(loginPage: Page) {
         this.loginPage = loginPage;
-        this.loginPageUrl = `${process.env.UI_URL}/auth/login`
+        this.loginPageUrl = `${urls.ui_url}/auth/login`
         this.registerYourAccountLink = loginPage.getByTestId('register-link');
     }
 

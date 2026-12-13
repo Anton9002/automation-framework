@@ -1,4 +1,5 @@
-import {Page, Locator} from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
+import { urls } from "../../urls";
 
 export class RegistrationPage {
 
@@ -20,7 +21,7 @@ export class RegistrationPage {
 
     constructor(registrationPage: Page) {
         this.registrationPage = registrationPage;
-        this.registrationPageUrl = `${process.env.UI_URL}/auth/register`
+        this.registrationPageUrl = `${urls.ui_url}/auth/register`
         this.firstNameField = registrationPage.getByTestId('first-name');
         this.lastNameField = registrationPage.getByTestId('last-name');
         this.DoBField = registrationPage.getByTestId('dob');

@@ -1,4 +1,5 @@
-import {Page, Locator} from '@playwright/test'
+import { Page, Locator } from '@playwright/test'
+import { urls } from '../../urls';
 
 export class HomePage {
 
@@ -8,7 +9,7 @@ export class HomePage {
 
     constructor(homePage: Page) {
         this.homePage = homePage;
-        this.homePageUrl = process.env.UI_URL;
+        this.homePageUrl = urls.ui_url;
         this.signInLink = homePage.getByTestId('nav-sign-in');
 
     }
