@@ -5,36 +5,60 @@ export class RegistrationPage {
 
     readonly registrationPage: Page;
     readonly registrationPageUrl: string;
-    readonly firstNameField: Locator;
-    readonly lastNameField: Locator;
-    readonly DoBField: Locator;
-    readonly countryDropDown: Locator;
-    readonly postCodeField: Locator;
-    readonly houseNumberField: Locator;
-    readonly streetNameField: Locator;
-    readonly cityNameField: Locator;
-    readonly stateNameField: Locator;
-    readonly phoneNumberField: Locator;
-    readonly emailField: Locator;
-    readonly passwordField: Locator;
+  readonly firstNameField: Locator;
+  readonly firstNameError: Locator;
+  readonly lastNameField: Locator;
+  readonly lastNameError: Locator;
+  readonly DoBField: Locator;
+  readonly DoBError: Locator;
+  readonly countryDropDown: Locator;
+  readonly countryError: Locator;
+  readonly postCodeField: Locator;
+  readonly postalCodeError: Locator;
+  readonly houseNumberField: Locator;
+  readonly houseNumberError: Locator;
+  readonly streetNameField: Locator;
+  readonly streetNameError: Locator;
+  readonly cityNameField: Locator;
+  readonly cityNameError: Locator;
+  readonly stateNameField: Locator;
+  readonly stateNameError: Locator;
+  readonly phoneNumberField: Locator;
+  readonly phoneNumberError: Locator;
+  readonly emailField: Locator;
+  readonly emailError: Locator;
+  readonly passwordField: Locator;
+  readonly passwordError: Locator;
     readonly registerButton: Locator;
 
     constructor(registrationPage: Page) {
-        this.registrationPage = registrationPage;
-        this.registrationPageUrl = `${urls.ui_url}/auth/register`
-        this.firstNameField = registrationPage.getByTestId('first-name');
-        this.lastNameField = registrationPage.getByTestId('last-name');
-        this.DoBField = registrationPage.getByTestId('dob');
-        this.countryDropDown = registrationPage.getByTestId('country');
-        this.postCodeField = registrationPage.getByTestId('postal_code');
-        this.houseNumberField = registrationPage.getByTestId('house_number');
-        this.streetNameField = registrationPage.getByTestId('street');
-        this.cityNameField = registrationPage.getByTestId('city');
-        this.stateNameField = registrationPage.getByTestId('state');
-        this.phoneNumberField = registrationPage.getByTestId('phone');
-        this.emailField = registrationPage.getByTestId('email');
-        this.passwordField = registrationPage.getByTestId('password');
-        this.registerButton = registrationPage.getByTestId('register-submit');
+      this.registrationPage = registrationPage;
+      this.registrationPageUrl = `${urls.ui_url}/auth/register`
+      this.firstNameField = registrationPage.getByTestId('first-name');
+      this.firstNameError = registrationPage.getByTestId('first-name-error');
+      this.lastNameField = registrationPage.getByTestId('last-name');
+      this.lastNameError = registrationPage.getByTestId('last-name-error')
+      this.DoBField = registrationPage.getByTestId('dob');
+      this.DoBError = registrationPage.getByTestId('dob-error')
+      this.countryDropDown = registrationPage.getByTestId('country');
+      this.countryError = registrationPage.getByTestId('country-error')
+      this.postCodeField = registrationPage.getByTestId('postal_code');
+      this.postalCodeError = registrationPage.getByTestId('postal_code-error');
+      this.houseNumberField = registrationPage.getByTestId('house_number');
+      this.houseNumberError = registrationPage.getByTestId('house_number-error');
+      this.streetNameField = registrationPage.getByTestId('street');
+      this.streetNameError = registrationPage.getByTestId('street-error')
+      this.cityNameField = registrationPage.getByTestId('city');
+      this.cityNameError = registrationPage.getByTestId('city-error');
+      this.stateNameField = registrationPage.getByTestId('state');
+      this.stateNameError = registrationPage.getByTestId('state-error')
+      this.phoneNumberField = registrationPage.getByTestId('phone');
+      this.phoneNumberError = registrationPage.getByTestId('phone-error')
+      this.emailField = registrationPage.getByTestId('email');
+      this.emailError = registrationPage.getByTestId('email-error')
+      this.passwordField = registrationPage.getByTestId('password');
+      this.passwordError = registrationPage.getByTestId('password-error')
+      this.registerButton = registrationPage.getByTestId('register-submit');
     }
 
     async fillFirstName(value: string) {

@@ -6,7 +6,7 @@ import {newUserPayload} from "../../../src/user/user.dto";
 import {userDataGenerator} from "../../../src/user/user.factory";
 import {userEndpoints} from "../../../src/user/api/user.endpoints";
 
-test('Store new full user', async ({page, request}) => {
+test('Store new user', async ({page, request}) => {
 
     const homePage = new HomePage(page);
     const loginPage = new LoginPage(page);
@@ -86,8 +86,44 @@ test('Store new full user', async ({page, request}) => {
 
 })
 
-test('Empty form and mandatory fields', async ({ page }) => {
+test('Store new user with empty manadatory fields', async ({ page }) => {
 
+  const homePage = new HomePage(page);
+  const loginPage = new LoginPage(page);
+  const registrationPage = new RegistrationPage(page);
 
+  await test.step('Open the register page', async () => {
+
+      await homePage.openHomePage();
+      await homePage.clickSignInLink();
+
+      await expect(page).toHaveURL(loginPage.loginPageUrl);
+
+      await loginPage.clickRegisterYourAccountLink();
+
+      await expect(page).toHaveURL(registrationPage.registrationPageUrl);
+
+  })
+
+  await test.step('Submit the empty form', async () => {
+
+    await registrationPage.clickRegisterButton();
+
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+    await expect(registrationPage.firstNameError).toBeVisible()
+
+    await expect(registrationPage.lastNameError).toBeVisible()
+    await expect(registrationPage.DoBError).toBeVisible()
+    await expect(registrationPage.countryError).toBeVisible()
+    await expect(registrationPage.postalCodeError).toBeVisible()
+    await expect(registrationPage.houseNumberError).toBeVisible()
+    await expect(registrationPage.streetNameError).toBeVisible()
+    await expect(registrationPage.cityNameError).toBeVisible()
+    await expect(registrationPage.stateNameError).toBeVisible()
+    await expect(registrationPage.phoneNumberError).toBeVisible()
+    await expect(registrationPage.emailError).toBeVisible()
+    await expect(registrationPage.passwordError).toBeVisible()
+
+  })
 
 })

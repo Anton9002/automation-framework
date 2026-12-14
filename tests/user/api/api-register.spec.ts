@@ -17,7 +17,6 @@ for(const item of created){
         });
 
         const responseJson = await response.json();
-        console.log(responseJson)
 
         expect(response.status()).toBe(StatusCodes.CREATED)
         expect(responseJson).toMatchObject(item.expected)

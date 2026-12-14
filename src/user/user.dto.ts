@@ -39,3 +39,12 @@ export const newUserExpected = {
     }
 
 }
+
+export const userRegisterFormErrors = {
+
+  firstName: 'First name is required ',
+  lastName: 'Last name is required ',
+  DoBFormat: 'Please enter a valid date in YYYY-MM-DD format.',
+  DoB: 'Date of Birth is required '
+
+}
