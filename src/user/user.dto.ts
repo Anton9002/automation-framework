@@ -42,9 +42,22 @@ export const newUserExpected = {
 
 export const userRegisterFormErrors = {
 
-  firstName: 'First name is required ',
-  lastName: 'Last name is required ',
-  DoBFormat: 'Please enter a valid date in YYYY-MM-DD format.',
-  DoB: 'Date of Birth is required '
+  firstNameErrorText: 'First name is required',
+  lastNameErrorText: 'Last name is required',
+  DoBFormatErrorText: 'Please enter a valid date in YYYY-MM-DD format.',
+  DoBErrorText: 'Date of Birth is required',
+  countryErrorText: 'Country is required',
+  postCodeErrorText: 'Postcode is required',
+  houseNumberErrorText: 'House number is required',
+  streetErrorText: 'Street is required',
+  cityErrorText: 'City is required',
+  stateErrorText: 'State is required',
+  phoneNumberErrorText: 'Phone is required.',
+  phoneNumberFormatErrorText: 'Only numbers are allowed.',
+  emailErrorText: 'Email is required',
+  emailFormatErrorText: 'Email format is invalid',
+  passwordErrorText: 'Password is required',
+  passwordLengthErrorText: 'Password must be minimal 6 characters long.',
+  passwordFormatErrorText: 'Password can not include invalid characters.'
 
 }

@@ -2,7 +2,7 @@ import {test, expect} from '@playwright/test'
 import {HomePage} from "../../../src/user/ui/home.page";
 import {LoginPage} from "../../../src/user/ui/login.page";
 import {RegistrationPage} from "../../../src/user/ui/registration.page";
-import {newUserPayload} from "../../../src/user/user.dto";
+import {newUserPayload, userRegisterFormErrors} from "../../../src/user/user.dto";
 import {userDataGenerator} from "../../../src/user/user.factory";
 import {userEndpoints} from "../../../src/user/api/user.endpoints";
 
@@ -111,18 +111,34 @@ test('Store new user with empty manadatory fields', async ({ page }) => {
 
     await expect(page).toHaveURL(registrationPage.registrationPageUrl)
     await expect(registrationPage.firstNameError).toBeVisible()
-
+    await expect(registrationPage.firstNameError).toHaveText(userRegisterFormErrors.firstNameErrorText)
     await expect(registrationPage.lastNameError).toBeVisible()
+    await expect(registrationPage.lastNameError).toHaveText(userRegisterFormErrors.lastNameErrorText)
     await expect(registrationPage.DoBError).toBeVisible()
+    await expect(registrationPage.DoBError).toHaveText(`
+      ${userRegisterFormErrors.DoBFormatErrorText}
+      ${userRegisterFormErrors.DoBErrorText}`)
     await expect(registrationPage.countryError).toBeVisible()
+    await expect(registrationPage.countryError).toHaveText(userRegisterFormErrors.countryErrorText)
     await expect(registrationPage.postalCodeError).toBeVisible()
+    await expect(registrationPage.postalCodeError).toHaveText(userRegisterFormErrors.postCodeErrorText)
     await expect(registrationPage.houseNumberError).toBeVisible()
+    await expect(registrationPage.houseNumberError).toHaveText(userRegisterFormErrors.houseNumberErrorText)
     await expect(registrationPage.streetNameError).toBeVisible()
+    await expect(registrationPage.streetNameError).toHaveText(userRegisterFormErrors.streetErrorText)
     await expect(registrationPage.cityNameError).toBeVisible()
+    await expect(registrationPage.cityNameError).toHaveText(userRegisterFormErrors.cityErrorText)
     await expect(registrationPage.stateNameError).toBeVisible()
+    await expect(registrationPage.stateNameError).toHaveText(userRegisterFormErrors.stateErrorText)
     await expect(registrationPage.phoneNumberError).toBeVisible()
+    await expect(registrationPage.phoneNumberError).toHaveText(userRegisterFormErrors.phoneNumberErrorText)
     await expect(registrationPage.emailError).toBeVisible()
+    await expect(registrationPage.emailError).toHaveText(userRegisterFormErrors.emailErrorText)
     await expect(registrationPage.passwordError).toBeVisible()
+    await expect(registrationPage.passwordError).toHaveText(`
+      ${userRegisterFormErrors.passwordErrorText}
+      ${userRegisterFormErrors.passwordLengthErrorText}
+      ${userRegisterFormErrors.passwordFormatErrorText}`)
 
   })
 
