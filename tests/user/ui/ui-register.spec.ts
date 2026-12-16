@@ -142,4 +142,74 @@ test('Store new user with empty manadatory fields', async ({ page }) => {
 
   })
 
+  test.step('Fields validation', async () => {
+
+    await registrationPage.fillFirstName(newUserPayload.first_name)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.firstNameError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+    await registrationPage.fillLastName(newUserPayload.last_name)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.lastNameError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+    await registrationPage.fillDob(newUserPayload.dob)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.DoBError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+    await registrationPage.selectCountry(newUserPayload.address.country)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.countryError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+    await registrationPage.fillPostalCode(newUserPayload.address.postal_code)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.postalCodeError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+    await registrationPage.fillHouseNumber(newUserPayload.address.house_number)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.houseNumberError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+    await registrationPage.fillStreetName(newUserPayload.address.street)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.streetNameError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+    await registrationPage.fillCityName(newUserPayload.address.city)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.cityNameError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+    await registrationPage.fillStateName(newUserPayload.address.state)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.stateNameError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+    await registrationPage.fillPhoneNumber(newUserPayload.phone)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.phoneNumberError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+    await registrationPage.fillEmail(userDataGenerator().email)
+    await registrationPage.clickRegisterButton()
+
+    await expect(registrationPage.emailError).not.toBeVisible()
+    await expect(page).toHaveURL(registrationPage.registrationPageUrl)
+
+  })
+
 })
