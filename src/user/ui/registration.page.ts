@@ -3,8 +3,8 @@ import { urls } from "../../urls";
 
 export class RegistrationPage {
 
-    readonly registrationPage: Page;
-    readonly registrationPageUrl: string;
+  readonly registrationPage: Page;
+  readonly registrationPageUrl: string;
   readonly firstNameField: Locator;
   readonly firstNameError: Locator;
   readonly lastNameField: Locator;
@@ -29,7 +29,7 @@ export class RegistrationPage {
   readonly emailError: Locator;
   readonly passwordField: Locator;
   readonly passwordError: Locator;
-    readonly registerButton: Locator;
+  readonly registerButton: Locator;
 
     constructor(registrationPage: Page) {
       this.registrationPage = registrationPage;
