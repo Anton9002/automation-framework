@@ -42,8 +42,10 @@ export const newUserExpected = {
 
 export const userRegisterFormErrors = {
 
-  firstNameErrorText: 'First name is required',
+  firstNameEmptyErrorText: 'First name is required',
+  firstNameTooLongErrorText: 'The first name field must not be greater than 40 characters.',
   lastNameErrorText: 'Last name is required',
+  lastNameTooLongErrorText: 'The last name field must not be greater than 20 characters.',
   DoBFormatErrorText: 'Please enter a valid date in YYYY-MM-DD format.',
   DoBErrorText: 'Date of Birth is required',
   countryErrorText: 'Country is required',
@@ -56,8 +58,9 @@ export const userRegisterFormErrors = {
   phoneNumberFormatErrorText: 'Only numbers are allowed.',
   emailErrorText: 'Email is required',
   emailFormatErrorText: 'Email format is invalid',
+  emailExistsErrorText: 'A customer with this email address already exists.',
   passwordErrorText: 'Password is required',
   passwordLengthErrorText: 'Password must be minimal 6 characters long.',
-  passwordFormatErrorText: 'Password can not include invalid characters.'
+  passwordFormatErrorText: 'Password can not include invalid characters.',
 
 }

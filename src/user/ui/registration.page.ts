@@ -30,6 +30,7 @@ export class RegistrationPage {
   readonly passwordField: Locator;
   readonly passwordError: Locator;
   readonly registerButton: Locator;
+  readonly registerError: Locator;
 
     constructor(registrationPage: Page) {
       this.registrationPage = registrationPage;
@@ -59,6 +60,7 @@ export class RegistrationPage {
       this.passwordField = registrationPage.getByTestId('password');
       this.passwordError = registrationPage.getByTestId('password-error')
       this.registerButton = registrationPage.getByTestId('register-submit');
+      this.registerError = registrationPage.getByTestId('register-error')
     }
 
     async fillFirstName(value: string) {

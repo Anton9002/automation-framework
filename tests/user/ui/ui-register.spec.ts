@@ -4,7 +4,8 @@ import {LoginPage} from "../../../src/user/ui/login.page";
 import {RegistrationPage} from "../../../src/user/ui/registration.page";
 import {newUserPayload, userRegisterFormErrors} from "../../../src/user/user.dto";
 import {userDataGenerator} from "../../../src/user/user.factory";
-import {userEndpoints} from "../../../src/user/api/user.endpoints";
+import { getAdminToken } from '../../../src/user/ui/user.api';
+import { getUsers, searchUsers } from '../../../src/user/ui/user.api';
 
 test('Store new user', async ({page, request}) => {
 
@@ -44,49 +45,16 @@ test('Store new user', async ({page, request}) => {
       await registrationPage.fillPassword(newUserPayload.password);
       await registrationPage.clickRegisterButton();
 
-        const responseLogin = await request.post(userEndpoints.login, {
+      const adminToken = await getAdminToken(request)
+      const usersList = await searchUsers(request, adminToken, userEmail)
 
-            data: {
-
-                "email": "admin@practicesoftwaretesting.com",
-                "password": "welcome01",
-
-            }
-
-        });
-
-        expect(responseLogin.ok).toBeTruthy();
-
-        let responseJson = await responseLogin.json();
-      const accessToken = responseJson.access_token;
-
-        const responseSearch = await request.get(userEndpoints.search, {
-
-            headers: {
-
-                Authorization: `Bearer ${accessToken}`
-
-            },
-
-            params: {
-
-              "q": userEmail
-
-            }
-
-        });
-
-        expect(responseSearch.ok).toBeTruthy();
-
-      responseJson = await responseSearch.json();
-
-      expect(responseJson.data[0]).toMatchObject({ email: userEmail })
+      expect(usersList.data[0]).toMatchObject({ email: userEmail })
 
     })
 
 })
 
-test('Fields validation', async ({ page }) => {
+test('Fields validation', async ({ page, request }) => {
 
   const homePage = new HomePage(page);
   const loginPage = new LoginPage(page);
@@ -111,7 +79,7 @@ test('Fields validation', async ({ page }) => {
 
     await expect(page).toHaveURL(registrationPage.registrationPageUrl)
     await expect(registrationPage.firstNameError).toBeVisible()
-    await expect(registrationPage.firstNameError).toHaveText(userRegisterFormErrors.firstNameErrorText)
+    await expect(registrationPage.firstNameError).toHaveText(userRegisterFormErrors.firstNameEmptyErrorText)
     await expect(registrationPage.lastNameError).toBeVisible()
     await expect(registrationPage.lastNameError).toHaveText(userRegisterFormErrors.lastNameErrorText)
     await expect(registrationPage.DoBError).toBeVisible()
@@ -142,7 +110,7 @@ test('Fields validation', async ({ page }) => {
 
   })
 
-  test.step('Store new user with incorrect format data', async () => {
+  await test.step('Store new user with incorrect format data', async () => {
 
     await registrationPage.fillDob('1')
     await registrationPage.fillPhoneNumber('qwerty')
@@ -152,6 +120,33 @@ test('Fields validation', async ({ page }) => {
     await expect(registrationPage.DoBError).toHaveText(userRegisterFormErrors.DoBFormatErrorText)
     await expect(registrationPage.phoneNumberError).toHaveText(userRegisterFormErrors.phoneNumberFormatErrorText)
     await expect(registrationPage.emailError).toHaveText(userRegisterFormErrors.emailFormatErrorText)
+
+  })
+
+  await test.step('Store new user with incorrect data', async () => {
+
+    await registrationPage.fillFirstName('John'.repeat(11));
+    await registrationPage.fillLastName('Doe'.repeat(7));
+    await registrationPage.fillDob(newUserPayload.dob);
+    await registrationPage.selectCountry(newUserPayload.address.country);
+    await registrationPage.fillPostalCode(newUserPayload.address.postal_code);
+    await registrationPage.fillHouseNumber(newUserPayload.address.house_number);
+    await registrationPage.fillStreetName(newUserPayload.address.street);
+    await registrationPage.fillCityName(newUserPayload.address.city);
+    await registrationPage.fillStateName(newUserPayload.address.state);
+    await registrationPage.fillPhoneNumber(newUserPayload.phone);
+
+    const adminToken = await getAdminToken(request)
+    const usersList = await getUsers(request, adminToken)
+
+    await registrationPage.fillEmail(usersList.data[0].email);
+    await registrationPage.fillPassword(newUserPayload.password);
+    await registrationPage.clickRegisterButton();
+
+    await expect(registrationPage.registerError).toHaveText(`
+      ${userRegisterFormErrors.firstNameTooLongErrorText}
+      ${userRegisterFormErrors.lastNameTooLongErrorText}
+      ${userRegisterFormErrors.emailExistsErrorText}`)
 
   })
 
