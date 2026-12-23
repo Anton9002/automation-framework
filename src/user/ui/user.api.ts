@@ -1,5 +1,6 @@
 import { APIRequestContext, expect } from "@playwright/test";
 import { userEndpoints } from "../api/user.endpoints";
+import path from 'path'
 
 export async function getUsers(request: APIRequestContext, adminToken: string): Promise<any> {
 
@@ -25,8 +26,8 @@ export async function getAdminToken(request: APIRequestContext): Promise<string>
 
     data: {
 
-      "email": "admin@practicesoftwaretesting.com",
-      "password": "welcome01",
+      email: process.env.ADMIN_EMAIL,
+      password: process.env.ADMIN_PASSWORD,
 
     }
 
