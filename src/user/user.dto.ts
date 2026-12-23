@@ -1,0 +1,66 @@
+import {expect} from "@playwright/test";
+
+export const newUserPayload = {
+
+    first_name: 'John',
+    last_name: 'Doe',
+    address: {
+        street: 'Street 1',
+        house_number: '12',
+        city: 'Tallinn',
+        state: 'State',
+        country: 'Estonia',
+        postal_code: '1234AA'
+    },
+    phone: '0987654321',
+    dob: '1970-01-01',
+    password: 'brandNewPassword123!',
+    email: ''
+
+}
+
+export const newUserExpected = {
+
+    first_name: 'John',
+    last_name: 'Doe',
+    phone: '0987654321',
+    dob: '1970-01-01',
+    email: expect.stringMatching(/\S/),
+    id: expect.stringMatching(/\S/),
+    created_at: expect.stringMatching(/\S/),
+    address: {
+        street: 'Street 1',
+        house_number: '12',
+        city: 'Tallinn',
+        state: 'State',
+        country: 'Estonia',
+        postal_code: '1234AA'
+
+    }
+
+}
+
+export const userRegisterFormErrors = {
+
+  firstNameEmptyErrorText: 'First name is required',
+  firstNameTooLongErrorText: 'The first name field must not be greater than 40 characters.',
+  lastNameErrorText: 'Last name is required',
+  lastNameTooLongErrorText: 'The last name field must not be greater than 20 characters.',
+  DoBFormatErrorText: 'Please enter a valid date in YYYY-MM-DD format.',
+  DoBErrorText: 'Date of Birth is required',
+  countryErrorText: 'Country is required',
+  postCodeErrorText: 'Postcode is required',
+  houseNumberErrorText: 'House number is required',
+  streetErrorText: 'Street is required',
+  cityErrorText: 'City is required',
+  stateErrorText: 'State is required',
+  phoneNumberErrorText: 'Phone is required.',
+  phoneNumberFormatErrorText: 'Only numbers are allowed.',
+  emailErrorText: 'Email is required',
+  emailFormatErrorText: 'Email format is invalid',
+  emailExistsErrorText: 'A customer with this email address already exists.',
+  passwordErrorText: 'Password is required',
+  passwordLengthErrorText: 'Password must be minimal 6 characters long.',
+  passwordFormatErrorText: 'Password can not include invalid characters.',
+
+}
