@@ -64,3 +64,18 @@ export const userRegisterFormErrors = {
   passwordFormatErrorText: 'Password can not include invalid characters.',
 
 }
+
+export const customerLoginPayload = {
+
+  email: process.env.CUSTOMER_EMAIL,
+  password: process.env.CUSTOMER_PASSWORD
+
+}
+
+export const customerLoginExpected = {
+
+  access_token: expect.stringMatching(/\S/),
+  token_type: expect.stringMatching(/\S/),
+  expires_in: expect.any(Number)
+
+}
