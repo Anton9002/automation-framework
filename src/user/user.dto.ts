@@ -79,3 +79,9 @@ export const customerLoginExpected = {
   expires_in: expect.any(Number)
 
 }
+
+export const loginErrors = {
+
+  invalidLoginError: 'Invalid login request'
+
+}
