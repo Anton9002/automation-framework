@@ -82,6 +82,8 @@ export const customerLoginExpected = {
 
 export const loginErrors = {
 
-  invalidLoginError: 'Invalid login request'
+  invalidBodyLoginError: 'Invalid login request',
+  invalidCredentialsError: 'Unauthorized'
+
 
 }
