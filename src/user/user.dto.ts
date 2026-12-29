@@ -43,9 +43,13 @@ export const newUserExpected = {
 export const userRegisterFormErrors = {
 
   firstNameEmptyErrorText: 'First name is required',
+  firstNameFieldErrorText: 'The first name field is required.',
   firstNameTooLongErrorText: 'The first name field must not be greater than 40 characters.',
+  firstNameDataTypeErrorText: 'The first name field must be a string.',
   lastNameErrorText: 'Last name is required',
   lastNameTooLongErrorText: 'The last name field must not be greater than 20 characters.',
+  lastNameFieldErrorText: 'The last name field is required.',
+  lastNameDataTypeErrorText: 'The last name field must be a string.',
   DoBFormatErrorText: 'Please enter a valid date in YYYY-MM-DD format.',
   DoBErrorText: 'Date of Birth is required',
   countryErrorText: 'Country is required',
@@ -57,11 +61,19 @@ export const userRegisterFormErrors = {
   phoneNumberErrorText: 'Phone is required.',
   phoneNumberFormatErrorText: 'Only numbers are allowed.',
   emailErrorText: 'Email is required',
+  emailFieldErrorText: 'The email field is required.',
   emailFormatErrorText: 'Email format is invalid',
+  emailFormatCharacterErrorText: 'The email field must contain @.',
+  emailLeghtErrorText: 'The email field must not be greater than 256 characters.',
   emailExistsErrorText: 'A customer with this email address already exists.',
   passwordErrorText: 'Password is required',
+  passwordFieldErrorText: 'The password field is required.',
   passwordLengthErrorText: 'Password must be minimal 6 characters long.',
+  passwordLenghtAPIErrorText: 'The password field must be at least 8 characters.',
   passwordFormatErrorText: 'Password can not include invalid characters.',
+  passwordLettersErrorText: 'The password field must contain at least one uppercase and one lowercase letter.',
+  passwordNumberErrorText: 'The password field must contain at least one number.',
+  passwordSymbolErrorText: 'The password field must contain at least one symbol.',
 
 }
 
